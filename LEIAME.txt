@@ -1,0 +1,46 @@
+BIG BUDS — app do time
+======================
+
+COMO ABRIR
+  Dê dois cliques em "Iniciar Big Buds.bat" (ou no atalho "Big Buds" na área de trabalho).
+  O app abre numa janela própria e desliga sozinho quando a janela é fechada.
+  Requisito: Python 3 instalado (python.org, marcar "Add python.exe to PATH").
+
+PRIMEIROS PASSOS
+  1. Configurações > Steam Web API Key: gere em https://steamcommunity.com/dev/apikey
+     (no campo domínio pode colocar "localhost").
+  2. Membros > Adicionar membro: nick, cidade e link do perfil Steam de cada um.
+     Cada jogador precisa deixar "Perfil" e "Detalhes de jogo" como PÚBLICO
+     (Steam > Editar perfil > Configurações de privacidade).
+  3. Estatísticas > Atualizar todos.
+  4. Agenda > Novo evento: datas, casa, quem vai e a META do caixa.
+  5. Fundo de caixa: registre cada Pix/contribuição e as despesas.
+
+PARA O TIME TODO USAR OS MESMOS DADOS (SERVIDOR DO TIME) — RECOMENDADO
+  Quem tem o servidor/PC ligado direto:
+    1. Copia esta pasta BigBuds para o servidor (precisa de Python 3).
+    2. Roda "Servidor do Time.bat" (ou: python bigbuds.py --servidor). Deixa a janela aberta.
+       A janela mostra a SENHA DO TIME. Para trocar, edite "senha_time" no config.json e reinicie.
+    3. Libera a porta 8765 para a turma de outras cidades, de um destes jeitos:
+       - Tailscale (mais seguro): cada um instala o Tailscale e entra em http://<ip-tailscale-do-servidor>:8765
+       - Ou redirecionamento da porta 8765 no roteador: http://<ip-publico>:8765
+       - Ou Cloudflare Tunnel apontando para http://localhost:8765 (gera um link https)
+       Porta diferente: defina a variável BIGBUDS_PORT antes de rodar.
+  O resto do time: só abre o link no navegador (PC ou celular) e digita a senha. Nada para instalar.
+  Os dados ficam no servidor (pasta dados\). A Steam API Key fica no servidor também.
+  O app recarrega sozinho a cada minuto quando alguém altera algo.
+
+ALTERNATIVA: PASTA COMPARTILHADA
+  Copie a pasta BigBuds para o PC de cada membro. Em Configurações > Dados compartilhados,
+  todos apontam para a MESMA pasta do Google Drive ou OneDrive.
+
+NOTÍCIAS E JOGOS
+  A aba Notícias junta Draft5 e HLTV (manchetes do HLTV via Google Notícias) e mostra
+  os próximos jogos do Draft5. Atualiza sozinha a cada 10 minutos. Clique para abrir no navegador.
+  Se o HLTV não abrir no navegador, o provedor pode estar bloqueando: use DNS 1.1.1.1.
+
+ATALHOS
+  Ctrl+K abre a busca rápida (telas, ações, jogadores e eventos).
+
+BACKUP
+  Cópia automática diária em BigBuds\backups. Exportar/importar em Configurações.
